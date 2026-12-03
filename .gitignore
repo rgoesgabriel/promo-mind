@@ -1,0 +1,18 @@
+node_modules/
+.turbo/
+dist/
+.next/
+out/
+*.log
+.DS_Store
+.env
+.env*.local
+coverage/
+*.tsbuildinfo
+
+# Artefatos de build .NET
+**/bin/
+**/obj/
+
+# Claude Code (config pessoal, não versionada)
+.claude/settings.local.json

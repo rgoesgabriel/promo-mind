@@ -1,0 +1,45 @@
+{
+  "name": "@promomind/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"features/**/*.test.ts\" \"lib/**/*.test.ts\" \"design-system/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hookform/resolvers": "^5.4.0",
+    "@mui/material": "^9.2.0",
+    "@mui/material-nextjs": "^9.1.1",
+    "@mui/x-date-pickers": "^9.14.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@promomind/api-client": "workspace:*",
+    "@promomind/design-tokens": "workspace:*",
+    "@promomind/i18n": "workspace:*",
+    "@promomind/schemas": "workspace:*",
+    "@tanstack/react-query": "^5.101.2",
+    "date-fns": "^4.4.0",
+    "i18next": "^26.3.4",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.80.0",
+    "react-i18next": "^17.0.8",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "typescript": "^5"
+  }
+}

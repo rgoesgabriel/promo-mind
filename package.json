@@ -1,0 +1,25 @@
+{
+  "name": "promomind",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "api": "bash apps/api/run.sh",
+    "web": "pnpm --filter @promomind/web dev",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "openapi": "bash apps/api/export-openapi.sh && pnpm --filter @promomind/api-client generate",
+    "icones": "node scripts/gerar-icones.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "sharp": "^0.35.6",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  }
+}

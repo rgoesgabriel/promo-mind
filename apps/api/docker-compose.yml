@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: promomind-db
+    environment:
+      POSTGRES_USER: promomind
+      POSTGRES_PASSWORD: promomind
+      POSTGRES_DB: promomind
+    ports:
+      # 5433 no host: a 5432 costuma estar com o Postgres de outros projetos.
+      - "5433:5432"
+    volumes:
+      - promomind-db:/var/lib/postgresql/data
+
+volumes:
+  promomind-db:

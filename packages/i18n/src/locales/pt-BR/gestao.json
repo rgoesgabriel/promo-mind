@@ -1,0 +1,169 @@
+{
+  "campoDeArquivo": {
+    "arraste": "Arraste o arquivo para cá",
+    "escolher": "Escolher arquivo",
+    "enviando": "Enviando…",
+    "trocar": "Trocar",
+    "tirar": "Tirar",
+    "erro": {
+      "vazio": "O arquivo está vazio.",
+      "tipo": "Esse tipo de arquivo não serve. Envie um PDF.",
+      "grande": "O arquivo passa do limite de {{max}}."
+    }
+  },
+  "acoes": {
+    "cancelar": "Cancelar",
+    "salvar": "Salvar",
+    "salvando": "Salvando…",
+    "confirmar": "Confirmar",
+    "aguarde": "Aguarde…",
+    "fechar": "Fechar",
+    "excluir": "Excluir",
+    "voltar": "Voltar",
+    "imprimir": "Imprimir",
+    "tentarDeNovo": "Tentar de novo",
+    "entendi": "Entendi",
+    "editar": "Editar",
+    "limpar": "Limpar"
+  },
+  "estados": {
+    "erroTitulo": "Não foi possível carregar",
+    "semPermissaoTitulo": "Esta área é restrita",
+    "semPermissaoDescricao": "Você não tem permissão para ver esta parte. Se isso parece errado, peça a quem administra para revisar o seu acesso."
+  },
+  "tabela": {
+    "intervalo": "{{primeiro}} a {{ultimo}} de {{total}}",
+    "quantosPorPagina": "Quantos por página",
+    "porPagina": "{{n}} por página"
+  },
+  "dialogo": {
+    "digitePara": "Digite \"{{palavra}}\" para confirmar"
+  },
+  "erroDeRota": {
+    "naoExisteTitulo": "Esta página não existe",
+    "naoExisteDescricao": "O endereço pode ter mudado de lugar.",
+    "voltarAoInicio": "Voltar ao início",
+    "quebrouTitulo": "Esta tela quebrou",
+    "quebrouDescricao": "Não conseguimos desenhar esta parte."
+  },
+  "sessao": {
+    "servidorMudoTitulo": "O servidor não respondeu",
+    "servidorMudoDescricao": "A sua sessão continua válida. Assim que o servidor voltar, é só tentar de novo."
+  },
+  "comum": {
+    "ajudaDaTela": "Ajuda sobre esta tela",
+    "sobreEstaTela": "Sobre esta tela"
+  },
+  "nav": {
+    "menuPrincipal": "Menu principal",
+    "links": "Links",
+    "dealFinder": "Deal Finder",
+    "afiliados": "Afiliados",
+    "configuracoes": "Configurações",
+    "temaClaro": "Usar o tema claro",
+    "temaEscuro": "Usar o tema escuro",
+    "pularParaOConteudo": "Pular para o conteúdo"
+  },
+  "entrar": {
+    "titulo": "Bem-vindo de volta",
+    "descricao": "Entre com o seu usuário e a sua senha para acessar o painel.",
+    "usuario": "Usuário",
+    "usuarioExemplo": "seu.usuario",
+    "senha": "Senha",
+    "mostrarSenha": "Mostrar a senha",
+    "ocultarSenha": "Ocultar a senha",
+    "entrar": "Entrar",
+    "entrando": "Entrando…",
+    "falhaAoEnviar": "Não foi possível entrar agora. Tente de novo em instantes.",
+    "seguro": "Acesso restrito a contas autorizadas",
+    "vitrine": {
+      "titulo": "Transforme boas ofertas em vendas.",
+      "subtitulo": "Encontre as melhores ofertas, crie links curtos e compartilhe com um clique.",
+      "criarLink": "Criar link",
+      "desconto": "{{n}}% off",
+      "linkCopiado": "Link curto copiado",
+      "etiquetas": {
+        "relampago": "Relâmpago",
+        "cupom": "Cupom"
+      },
+      "ofertas": {
+        "fone": "Fone de ouvido Bluetooth",
+        "relogio": "Relógio esportivo"
+      }
+    },
+    "motivos": {
+      "ofertas": "Ofertas com desconto, num só catálogo",
+      "links": "Links curtos para compartilhar",
+      "afiliados": "Contas de afiliado conectadas"
+    }
+  },
+  "conta": {
+    "titulo": "sua conta",
+    "tema": "Tema",
+    "temaClaro": "Claro",
+    "temaEscuro": "Escuro",
+    "idioma": "Idioma",
+    "sair": "Sair",
+    "tamanhoDaLetra": "Tamanho da letra",
+    "voltarAoPadrao": "Voltar para {{n}}px",
+    "voltarAoPadraoAria": "Voltar o tamanho da letra para o padrão de {{n}} pixels",
+    "pixels": "{{n}} pixels",
+    "configuracoes": "Configurações",
+    "configuracoesPrimeiroAcesso": "Deixe o PromoMind do seu jeito: tema, idioma, cor e tamanho da letra. Você muda quando quiser, pela engrenagem no topo da página.",
+    "usuario": "Usuário"
+  },
+  "erroDaRota": {
+    "origem": "Origem não permitida.",
+    "semSessao": "Sem sessão.",
+    "sessaoExpirada": "Sessão expirada.",
+    "servidorMudo": "Não conseguimos falar com o servidor agora.",
+    "dadosInvalidos": "Informe o usuário e a senha.",
+    "semResposta": "Não conseguimos falar com o servidor agora. Tente de novo em instantes."
+  },
+  "formErrors": {
+    "usernameRequired": "Informe o seu usuário",
+    "passwordRequired": "Informe a sua senha",
+    "max64": "No máximo 64 caracteres",
+    "max128": "No máximo 128 caracteres"
+  },
+  "dealFinder": {
+    "titulo": "Deal Finder",
+    "descricao": "Encontre as melhores ofertas, crie um link curto e compartilhe com um clique!",
+    "vazioTitulo": "Nenhuma oferta por aqui ainda",
+    "vazioDescricao": "Quando o catálogo de ofertas for conectado, elas aparecem aqui, prontas para virar link.",
+    "filtros": {
+      "titulo": "Filtros",
+      "buscar": "Buscar no catálogo de ofertas",
+      "categorias": "Categorias",
+      "recomendadas": "Recomendadas",
+      "soCodigos": "Somente códigos promocionais",
+      "precoMaximo": "Preço máximo",
+      "ordenacao": "Ordenação",
+      "descontoMinimo": "Desconto mínimo",
+      "limpar": "Limpar filtros"
+    },
+    "ordem": {
+      "recomendadas": "Recomendadas",
+      "maisNovas": "Mais novas",
+      "maiorDesconto": "Maior desconto",
+      "menorPreco": "Menor preço",
+      "maiorPreco": "Maior preço"
+    }
+  },
+  "links": {
+    "titulo": "Links",
+    "descricao": "Crie, organize e acompanhe os seus links curtos.",
+    "vazioTitulo": "Nenhum link ainda",
+    "vazioDescricao": "Os links criados a partir das ofertas aparecem aqui."
+  },
+  "afiliados": {
+    "titulo": "Afiliados",
+    "descricao": "Conecte as suas contas de afiliado e acompanhe as comissões.",
+    "vazioTitulo": "Nenhuma conta conectada",
+    "vazioDescricao": "As contas de afiliado conectadas aparecem aqui."
+  },
+  "ajustes": {
+    "titulo": "Configurações",
+    "descricao": "Preferências da sua conta e da aplicação."
+  }
+}

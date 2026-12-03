@@ -1,0 +1,169 @@
+{
+  "campoDeArquivo": {
+    "arraste": "Drag the file here",
+    "escolher": "Choose file",
+    "enviando": "Uploading…",
+    "trocar": "Replace",
+    "tirar": "Remove",
+    "erro": {
+      "vazio": "The file is empty.",
+      "tipo": "This type of file does not work. Send a PDF.",
+      "grande": "The file is over the {{max}} limit."
+    }
+  },
+  "acoes": {
+    "cancelar": "Cancel",
+    "salvar": "Save",
+    "salvando": "Saving…",
+    "confirmar": "Confirm",
+    "aguarde": "Hold on…",
+    "fechar": "Close",
+    "excluir": "Delete",
+    "voltar": "Back",
+    "imprimir": "Print",
+    "tentarDeNovo": "Try again",
+    "entendi": "Got it",
+    "editar": "Edit",
+    "limpar": "Clear"
+  },
+  "estados": {
+    "erroTitulo": "Couldn't load this",
+    "semPermissaoTitulo": "This area is restricted",
+    "semPermissaoDescricao": "You don't have permission to see this part. If that looks wrong, ask an administrator to review your access."
+  },
+  "tabela": {
+    "intervalo": "{{primeiro}} to {{ultimo}} of {{total}}",
+    "quantosPorPagina": "How many per page",
+    "porPagina": "{{n}} per page"
+  },
+  "dialogo": {
+    "digitePara": "Type \"{{palavra}}\" to confirm"
+  },
+  "erroDeRota": {
+    "naoExisteTitulo": "This page doesn't exist",
+    "naoExisteDescricao": "The address may have moved.",
+    "voltarAoInicio": "Back to the start",
+    "quebrouTitulo": "This screen broke",
+    "quebrouDescricao": "We couldn't draw this part."
+  },
+  "sessao": {
+    "servidorMudoTitulo": "The server didn't answer",
+    "servidorMudoDescricao": "Your session is still valid. As soon as the server is back, just try again."
+  },
+  "comum": {
+    "ajudaDaTela": "Help about this screen",
+    "sobreEstaTela": "About this screen"
+  },
+  "nav": {
+    "menuPrincipal": "Main menu",
+    "links": "Links",
+    "dealFinder": "Deal Finder",
+    "afiliados": "Affiliate",
+    "configuracoes": "Settings",
+    "temaClaro": "Use the light theme",
+    "temaEscuro": "Use the dark theme",
+    "pularParaOConteudo": "Skip to content"
+  },
+  "entrar": {
+    "titulo": "Welcome back",
+    "descricao": "Sign in with your username and password to access the dashboard.",
+    "usuario": "Username",
+    "usuarioExemplo": "your.username",
+    "senha": "Password",
+    "mostrarSenha": "Show the password",
+    "ocultarSenha": "Hide the password",
+    "entrar": "Sign in",
+    "entrando": "Signing in…",
+    "falhaAoEnviar": "We couldn't sign you in right now. Try again in a moment.",
+    "seguro": "Access restricted to authorized accounts",
+    "vitrine": {
+      "titulo": "Turn great deals into sales.",
+      "subtitulo": "Find the best deals, create short links and share them with one click.",
+      "criarLink": "Create link",
+      "desconto": "{{n}}% off",
+      "linkCopiado": "Short link copied",
+      "etiquetas": {
+        "relampago": "Lightning",
+        "cupom": "Coupon"
+      },
+      "ofertas": {
+        "fone": "Bluetooth headphones",
+        "relogio": "Sports watch"
+      }
+    },
+    "motivos": {
+      "ofertas": "Discounted deals in a single catalog",
+      "links": "Short links ready to share",
+      "afiliados": "Connected affiliate accounts"
+    }
+  },
+  "conta": {
+    "titulo": "your account",
+    "tema": "Theme",
+    "temaClaro": "Light",
+    "temaEscuro": "Dark",
+    "idioma": "Language",
+    "sair": "Sign out",
+    "tamanhoDaLetra": "Text size",
+    "voltarAoPadrao": "Back to {{n}}px",
+    "voltarAoPadraoAria": "Reset the text size to the default of {{n}} pixels",
+    "pixels": "{{n}} pixels",
+    "configuracoes": "Preferences",
+    "configuracoesPrimeiroAcesso": "Make PromoMind yours: theme, language, color and text size. You can change these any time with the gear at the top of the page.",
+    "usuario": "Username"
+  },
+  "erroDaRota": {
+    "origem": "Origin not allowed.",
+    "semSessao": "No session.",
+    "sessaoExpirada": "Session expired.",
+    "servidorMudo": "We can't reach the server right now.",
+    "dadosInvalidos": "Enter the username and password.",
+    "semResposta": "We can't reach the server right now. Try again in a moment."
+  },
+  "formErrors": {
+    "usernameRequired": "Enter your username",
+    "passwordRequired": "Enter your password",
+    "max64": "64 characters max",
+    "max128": "128 characters max"
+  },
+  "dealFinder": {
+    "titulo": "Deal Finder",
+    "descricao": "Find the best deals, create a short link and share them with just one click!",
+    "vazioTitulo": "No deals here yet",
+    "vazioDescricao": "Once the deal catalog is connected, they will show up here, ready to become links.",
+    "filtros": {
+      "titulo": "Filters",
+      "buscar": "Search the deal catalog",
+      "categorias": "Categories",
+      "recomendadas": "Recommended",
+      "soCodigos": "Promo codes only",
+      "precoMaximo": "Max price",
+      "ordenacao": "Sorting",
+      "descontoMinimo": "Min discount",
+      "limpar": "Clear filters"
+    },
+    "ordem": {
+      "recomendadas": "Recommended",
+      "maisNovas": "Newest",
+      "maiorDesconto": "Discount amount",
+      "menorPreco": "Price low to high",
+      "maiorPreco": "Price high to low"
+    }
+  },
+  "links": {
+    "titulo": "Links",
+    "descricao": "Create, organize and track your short links.",
+    "vazioTitulo": "No links yet",
+    "vazioDescricao": "Links created from deals show up here."
+  },
+  "afiliados": {
+    "titulo": "Affiliate",
+    "descricao": "Connect your affiliate accounts and track commissions.",
+    "vazioTitulo": "No connected accounts",
+    "vazioDescricao": "Connected affiliate accounts show up here."
+  },
+  "ajustes": {
+    "titulo": "Settings",
+    "descricao": "Preferences for your account and the application."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "soon": "Soon",
+  "cancel": "Cancel",
+  "appearance": {
+    "title": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "textSize": "Text size",
+    "textSizeDesc": "Drag to make the text larger across the app. It adds to your device's own font size.",
+    "primaryColor": "Main color",
+    "colorDefault": "Default",
+    "colorTeal": "Teal",
+    "colorPurple": "Purple",
+    "colorCoral": "Coral",
+    "font": "Font",
+    "fontDesc": "Pick the app's typeface. It applies to every screen, and the brand text stays the same.",
+    "fontSample": "PromoMind finds your next deal.",
+    "fontFredoka": "Fredoka",
+    "fontFredokaDesc": "Rounded and friendly. The default typeface.",
+    "fontInter": "Inter",
+    "fontInterDesc": "Neutral and clean. What the app used before.",
+    "fontNunito": "Nunito",
+    "fontNunitoDesc": "Soft and round, good for long text.",
+    "fontAtkinson": "Atkinson Hyperlegible",
+    "fontAtkinsonDesc": "Designed for easy reading, with very distinct letters.",
+    "fontSistema": "System",
+    "fontSistemaDesc": "Your device's default typeface."
+  }
+}

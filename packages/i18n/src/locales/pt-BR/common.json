@@ -1,0 +1,30 @@
+{
+  "soon": "Em breve",
+  "cancel": "Cancelar",
+  "appearance": {
+    "title": "Aparência",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "textSize": "Tamanho do texto",
+    "textSizeDesc": "Arraste para aumentar as letras em todo o app. Soma com o tamanho de fonte do seu aparelho.",
+    "primaryColor": "Cor principal",
+    "colorDefault": "Padrão",
+    "colorTeal": "Verde-água",
+    "colorPurple": "Roxo",
+    "colorCoral": "Coral",
+    "font": "Fonte",
+    "fontDesc": "Escolha a letra do app. A troca vale para todas as telas, e o texto da marca continua igual.",
+    "fontSample": "O PromoMind encontra a sua próxima oferta.",
+    "fontFredoka": "Fredoka",
+    "fontFredokaDesc": "Arredondada e amigável. É a letra padrão.",
+    "fontInter": "Inter",
+    "fontInterDesc": "Neutra e limpa. Era a letra do app antes.",
+    "fontNunito": "Nunito",
+    "fontNunitoDesc": "Suave e redonda, boa para textos longos.",
+    "fontAtkinson": "Atkinson Hyperlegible",
+    "fontAtkinsonDesc": "Desenhada para leitura fácil, com letras bem distintas.",
+    "fontSistema": "Sistema",
+    "fontSistemaDesc": "A letra padrão do seu aparelho."
+  }
+}

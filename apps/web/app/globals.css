@@ -1,0 +1,259 @@
+/*
+ * O reset mora no CssBaseline do MUI (ver providers). Aqui ficam só as poucas regras que
+ * o tema não alcança.
+ */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden; /* nenhuma tela rola de lado, em nenhuma largura */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+/* Foco visível de verdade: quem navega por teclado precisa ver onde está. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/*
+ * ───────────────────────────────────────────────────────────────────────────────────────
+ * O PAPEL
+ *
+ * A chave e a ordem de jogo saem impressas e vão para a parede da arena: é assim que quem
+ * joga descobre quando entra na quadra, e é o único lugar do torneio que funciona sem
+ * bateria e sem sinal. Por isso a impressão não é um extra desta web, é uma entrega dela.
+ *
+ * Duas coisas precisavam ser desfeitas para a folha existir:
+ *
+ * 1. A casca tem altura de tela e rolagem interna (`100dvh` + `overflow: hidden`). Sem
+ *    desfazer isso, a impressora receberia UMA tela e cortaria o resto da chave.
+ * 2. O tema escuro gastaria um cartucho por folha e sairia ilegível. No papel a tinta é
+ *    preta sobre branco, sempre, qualquer que seja o tema da pessoa.
+ *
+ * A cor some por inteiro de propósito, hierarquia tipográfica incluída: numa folha
+ * fotocopiada e pregada na parede, cinza-claro vira branco. O que separa um nível do outro
+ * no papel é tamanho e peso, não tom.
+ */
+@media print {
+  /* Nada de rolagem presa: o documento inteiro vira fluxo, e a impressora pagina. */
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .casca-de-impressao,
+  .coluna-de-impressao {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .coluna-de-impressao main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* O que é navegação não vai para o papel: barra lateral, cabeçalho, abas, botões. */
+  .nao-imprime {
+    display: none !important;
+  }
+
+  /* O cabeçalho da folha: só existe impresso, porque na tela ele é a migalha de pão. */
+  .so-impressao {
+    display: block !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+
+  .MuiPaper-root,
+  .MuiCard-root {
+    background: #fff !important;
+    border: 1px solid #bbb !important;
+    /* Um grupo não se parte no meio entre duas folhas. */
+    break-inside: avoid;
+  }
+
+  /* O selo vira contorno: fundo chapado em papel é mancha de tinta. */
+  .MuiChip-root {
+    background: transparent !important;
+    border: 1px solid #999 !important;
+    font-weight: 600;
+  }
+
+  .MuiDivider-root {
+    border-color: #ddd !important;
+  }
+
+  /* O mata-mata rola de lado na tela; no papel ele se espalha e quebra a linha. */
+  .chave-impressa {
+    overflow: visible !important;
+  }
+
+  .chave-impressa > * {
+    flex-wrap: wrap !important;
+    min-width: 0 !important;
+  }
+
+  /* Botão no papel não faz nada. Some, e com ele a coluna de ações da tabela. */
+  .MuiButton-root,
+  .MuiIconButton-root {
+    display: none !important;
+  }
+
+  /* A tabela rola dentro de uma caixa na tela; no papel ela se estende e a impressora
+     pagina. O cabeçalho se repete no topo de cada folha, senão a segunda página é uma
+     lista de números sem nome de coluna. */
+  .MuiTableContainer-root {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}
+
+/* Na tela, o cabeçalho da folha não existe. */
+.so-impressao {
+  display: none;
+}
+
+/*
+ * O "x" entre os dois lados da rede.
+ *
+ * <p>Apagado na tela, onde ele é só respiro entre dois nomes. No PAPEL volta a ser sólido:
+ * numa folha fotocopiada, cinza-claro some, e sem ele "elisa.5 e fe.dias gugapinto e
+ * hugo.33" vira um nome só de quatro pessoas.</p>
+ */
+.separador-de-confronto {
+  opacity: 0.5;
+}
+
+@media print {
+  .separador-de-confronto {
+    opacity: 1;
+  }
+}
+
+/*
+ * ───────────────────────────────────────────────────────────────────────────────────────
+ * A LETRA E A COR PRINCIPAL ESCOLHIDAS EM "SUA CONTA"
+ *
+ * `data-fonte` e `data-cor` vão para o <html> (ver `lib/preferencia-visual.ts` e o script do
+ * `layout.tsx`, que os põe antes da primeira pintura). Sem atributo vale o padrão: a Fredoka e o
+ * violeta do tema. A letra entra pela variável `--fonte-do-app`, que o tema lê. A cor troca as
+ * variáveis de `palette.primary` e da cor da marca (o item ativo do menu), com um tom por tema.
+ * ───────────────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+  --fonte-do-app: var(--font-fredoka), system-ui, sans-serif;
+}
+html[data-fonte="inter"] {
+  --fonte-do-app: var(--font-inter), system-ui, sans-serif;
+}
+html[data-fonte="nunito"] {
+  --fonte-do-app: var(--font-nunito), system-ui, sans-serif;
+}
+html[data-fonte="atkinson"] {
+  --fonte-do-app: var(--font-atkinson), system-ui, sans-serif;
+}
+html[data-fonte="sistema"] {
+  --fonte-do-app: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-cor="verde"] {
+  --mui-palette-primary-main: #0B7268;
+  --mui-palette-primary-light: #10B3A6;
+  --mui-palette-primary-dark: #063E39;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-mainChannel: 11 114 104;
+  --mui-palette-primary-lightChannel: 16 179 166;
+  --mui-palette-primary-darkChannel: 6 62 57;
+  --mui-palette-primary-contrastTextChannel: 255 255 255;
+  --mui-palette-marca-main: #0B7268;
+  --mui-palette-marca-contrastText: #FFFFFF;
+}
+html[data-cor="verde"].dark {
+  --mui-palette-primary-main: #0B7268;
+  --mui-palette-primary-light: #5FDDD1;
+  --mui-palette-primary-dark: #063E39;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-mainChannel: 11 114 104;
+  --mui-palette-primary-lightChannel: 95 221 209;
+  --mui-palette-primary-darkChannel: 6 62 57;
+  --mui-palette-primary-contrastTextChannel: 255 255 255;
+  --mui-palette-marca-main: #5FDDD1;
+  --mui-palette-marca-contrastText: #141A21;
+}
+html[data-cor="roxo"] {
+  --mui-palette-primary-main: #6E4FD6;
+  --mui-palette-primary-light: #A78BFA;
+  --mui-palette-primary-dark: #4B34A8;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-mainChannel: 110 79 214;
+  --mui-palette-primary-lightChannel: 167 139 250;
+  --mui-palette-primary-darkChannel: 75 52 168;
+  --mui-palette-primary-contrastTextChannel: 255 255 255;
+  --mui-palette-marca-main: #6E4FD6;
+  --mui-palette-marca-contrastText: #FFFFFF;
+}
+html[data-cor="roxo"].dark {
+  --mui-palette-primary-main: #6E4FD6;
+  --mui-palette-primary-light: #A78BFA;
+  --mui-palette-primary-dark: #4B34A8;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-mainChannel: 110 79 214;
+  --mui-palette-primary-lightChannel: 167 139 250;
+  --mui-palette-primary-darkChannel: 75 52 168;
+  --mui-palette-primary-contrastTextChannel: 255 255 255;
+  --mui-palette-marca-main: #A78BFA;
+  --mui-palette-marca-contrastText: #141A21;
+}
+html[data-cor="coral"] {
+  --mui-palette-primary-main: #BC3C1B;
+  --mui-palette-primary-light: #FF8A6B;
+  --mui-palette-primary-dark: #8A2A12;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-mainChannel: 188 60 27;
+  --mui-palette-primary-lightChannel: 255 138 107;
+  --mui-palette-primary-darkChannel: 138 42 18;
+  --mui-palette-primary-contrastTextChannel: 255 255 255;
+  --mui-palette-marca-main: #BC3C1B;
+  --mui-palette-marca-contrastText: #FFFFFF;
+}
+html[data-cor="coral"].dark {
+  --mui-palette-primary-main: #BC3C1B;
+  --mui-palette-primary-light: #FFB199;
+  --mui-palette-primary-dark: #8A2A12;
+  --mui-palette-primary-contrastText: #FFFFFF;
+  --mui-palette-primary-mainChannel: 188 60 27;
+  --mui-palette-primary-lightChannel: 255 177 153;
+  --mui-palette-primary-darkChannel: 138 42 18;
+  --mui-palette-primary-contrastTextChannel: 255 255 255;
+  --mui-palette-marca-main: #FFB199;
+  --mui-palette-marca-contrastText: #141A21;
+}
