@@ -1,0 +1,92 @@
+# Deploy do PromoMind num servidor (VPS). Sobe: Postgres + API + Web + Caddy (HTTPS automático via Let's Encrypt).
+#
+#   cp .env.example .env     # e preencha (ver os comentários do arquivo)
+#   docker compose --env-file .env up -d --no-build
+#
+# UM domínio só: o Caddy manda `/v1/*` para a API e o resto para a web. É a MESMA ORIGEM de propósito: dispensa CORS, deixa o cookie de
+# sessão em SameSite=Lax e faz as chamadas da web saírem relativas (ver apps/web/lib/api-base.ts).
+#
+# As imagens NÃO são buildadas no servidor (um VPS de 2 GB não aguenta o build do Next nem o do .NET): buildam-se no Mac, para linux/amd64,
+# e sobem por `docker save | ssh | docker load`. Receita em docs/deploy.md. O bloco `build:` existe para o build local usar a mesma definição.
+name: promomind
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: promomind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?preencha POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: promomind
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promomind -d promomind"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: promomind-api:${TAG:-latest}
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      # Aplica as migrations pendentes e cria a conta inicial (se a tabela de usuários estiver vazia) no boot.
+      PROMOMIND_MIGRATE_ON_START: "true"
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=promomind;Username=promomind;Password=${POSTGRES_PASSWORD}"
+      # A API RECUSA subir fora do desenvolvimento com a chave pública do repositório: ver Program.cs.
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?preencha JWT_SIGNING_KEY no .env}
+      Seed__AdminUsername: ${SEED_ADMIN_USERNAME:?preencha SEED_ADMIN_USERNAME no .env}
+      Seed__AdminPassword: ${SEED_ADMIN_PASSWORD:?preencha SEED_ADMIN_PASSWORD no .env}
+      Seed__AdminName: ${SEED_ADMIN_NAME:-Administrador}
+    expose:
+      - "8080"
+
+  web:
+    image: promomind-web:${TAG:-latest}
+    build:
+      # O contexto é a RAIZ do repositório: a web depende dos pacotes `@promomind/*`, que moram em `packages/`.
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        # Assado no pacote que o navegador baixa: `NEXT_PUBLIC_*` é variável de BUILD, e mudá-la exige rebuildar a imagem.
+        NEXT_PUBLIC_WEB_URL: ${NEXT_PUBLIC_WEB_URL:-}
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      # Os Route Handlers da sessão rodam no Node e falam com a API pela rede INTERNA do Docker. No navegador a base é vazia (chamada
+      # relativa, mesma origem); no Node não existe "relativa", e sem este endereço a renovação de sessão quebraria só em produção.
+      API_INTERNAL_URL: http://api:8080
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - api
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Obrigatório e sem padrão: com o domínio em branco o Caddy recusa a configuração INTEIRA. Falhar aqui, no `up`, com a mensagem, é
+      # melhor do que o proxy cair em silêncio.
+      DOMAIN: ${DOMAIN:?preencha DOMAIN no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

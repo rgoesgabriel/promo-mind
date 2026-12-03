@@ -1,0 +1,24 @@
+# Caddy: HTTPS automático (Let's Encrypt) + proxy reverso. O domínio vem do .env (DOMAIN). Basta o DNS (registro A) apontar para o servidor
+# ANTES do `up`: o Caddy só emite o certificado quando o domínio já aponta para ele.
+#
+# MESMA ORIGEM de propósito (ver docker-compose.yml). A ORDEM dos blocos importa: o `handle` sem matcher é o coringa, e tudo o que vier depois
+# dele nunca é alcançado. A API primeiro, a web por último.
+{$DOMAIN} {
+	encode gzip
+
+	header {
+		# Só HTTPS, por um ano. (Sem `preload`: entrar na lista de preload é uma decisão que não se desfaz depressa.)
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /v1/* {
+		reverse_proxy api:8080
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

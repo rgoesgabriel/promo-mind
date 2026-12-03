@@ -31,7 +31,8 @@ const DESCRICAO = "PromoMind: encontre as melhores ofertas, crie links curtos e 
 export const metadata: Metadata = {
   title: { default: "PromoMind", template: "%s · PromoMind" },
   description: DESCRICAO,
-  metadataBase: new URL(process.env.NEXT_PUBLIC_WEB_URL ?? "http://localhost:3000"),
+  // `||` e não `??`: o Dockerfile declara a variável como "" quando ninguém a passa, e `new URL("")` derruba o `next build` inteiro.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:3000"),
   // É um painel de trabalho, logado: nada dele deve aparecer na busca, nem a tela de login.
   robots: { index: false, follow: false },
 };
