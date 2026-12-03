@@ -51,25 +51,27 @@ O DNS precisa resolver **antes** do primeiro `up`: o Caddy só emite o certifica
 3. **Enviar** as imagens (num `tmux` destacado, para uma queda da conexão não matar a cópia):
 
    ```bash
-   docker save promomind-api:TAG promomind-web:TAG | gzip | ssh USUARIO@SERVIDOR 'gunzip | docker load'
+   docker save promomind-api:TAG promomind-web:TAG | gzip | ssh USUARIO@SERVIDOR 'gunzip | sudo docker load'
    ```
 
 4. **No servidor**, subir sem buildar:
 
    ```bash
-   TAG=TAG docker compose --env-file .env up -d --no-build
+   sudo docker compose --env-file .env up -d --no-build
    ```
 
-   O primeiro boot da API aplica as migrations e cria a conta inicial.
+   A `TAG` é lida do `.env`. O primeiro boot da API aplica as migrations e cria a conta inicial.
 
-5. **Conferir**: `https://SEU.DOMINIO` abre o login; entrar com o `SEED_ADMIN_USERNAME` e a senha do `.env`; `docker compose ps` com tudo `running`/`healthy`.
+   No servidor o usuário `ubuntu` não está no grupo `docker`: todo comando Docker lá leva `sudo`.
+
+5. **Conferir**: `https://SEU.DOMINIO` abre o login; entrar com o `SEED_ADMIN_USERNAME` e a senha do `.env`; `sudo docker compose ps` com tudo `running`/`healthy`.
 
 ## Atualizar
 
 Mesmos passos 2 a 4, com uma `TAG` nova. Antes de uma versão que traga migration, um dump do banco:
 
 ```bash
-docker compose exec -T db pg_dump -U promomind -d promomind | gzip > ~/promomind-ANTES-AAAAMMDD.sql.gz
+sudo docker compose exec -T db pg_dump -U promomind -d promomind | gzip > ~/promomind-ANTES-AAAAMMDD.sql.gz
 ```
 
 Voltar atrás: subir de novo com a `TAG` anterior (as imagens antigas continuam no servidor até serem apagadas).
